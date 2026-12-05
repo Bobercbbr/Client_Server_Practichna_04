@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:8080
+
+### Довідка про сервіс
+GET {{baseUrl}}/
+
+### Стан сервісу
+GET {{baseUrl}}/healthz
+
+### Повний список пристроїв
+GET {{baseUrl}}/api/v1/devices
+
+### Фільтр за статусом
+GET {{baseUrl}}/api/v1/devices?status=online
+
+### Фільтр за типом
+GET {{baseUrl}}/api/v1/devices?type=sensor
+
+### Комбінований фільтр
+GET {{baseUrl}}/api/v1/devices?status=online&type=sensor
+
+### Створення пристрою
+POST {{baseUrl}}/api/v1/devices
+Content-Type: application/json
+
+{
+  "name": "Pressure Sensor",
+  "ip_address": "192.168.1.61",
+  "type": "sensor",
+  "status": "online"
+}
+
+### Читання створеного пристрою
+GET {{baseUrl}}/api/v1/devices/dev-006
+
+### Повна заміна пристрою
+PUT {{baseUrl}}/api/v1/devices/dev-006
+Content-Type: application/json
+
+{
+  "name": "Pressure Sensor v2",
+  "ip_address": "192.168.1.62",
+  "type": "sensor",
+  "status": "offline"
+}
+
+### Видалення пристрою
+DELETE {{baseUrl}}/api/v1/devices/dev-006
+
+### Перевірка 404 після видалення
+GET {{baseUrl}}/api/v1/devices/dev-006
+
+### Некоректне тіло запиту
+POST {{baseUrl}}/api/v1/devices
+Content-Type: application/json
+
+{
+  "name": "",
+  "ip_address": "192.168.1.90",
+  "type": "sensor"
+}

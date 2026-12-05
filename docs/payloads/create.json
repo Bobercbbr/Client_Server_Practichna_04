@@ -1,0 +1,6 @@
+{
+  "name": "Pressure Sensor",
+  "ip_address": "192.168.1.61",
+  "type": "sensor",
+  "status": "online"
+}

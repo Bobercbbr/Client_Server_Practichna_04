@@ -1,0 +1,16 @@
+# Бінарники
+/bin/
+*.exe
+
+# Тимчасові файли демонстрацій
+/docs/tmp/
+*.log
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+
+# Системні файли
+.DS_Store
+Thumbs.db
